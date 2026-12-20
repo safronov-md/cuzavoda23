@@ -41,7 +41,7 @@ h2{font-size:22px;font-weight:700;color:#0f2a4f;margin:4px 0 4px}
 .card .t{font-size:16px;font-weight:600;color:#0f2a4f}
 .n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#0f2a4f;color:#fff;font-size:13px;font-weight:700;margin-right:8px}
 .badge{flex:none;font-size:12px;font-weight:700;letter-spacing:.3px;padding:5px 10px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
-.ok{background:#dcfce7;color:#0b6b3a}.bad{background:#fee2e2;color:#991b1b}.wait{background:#eef2f7;color:#5b6675}
+.ok{background:#dcfce7;color:#0b6b3a}.lead{background:#fff;color:#0b6b3a;box-shadow:inset 0 0 0 1.5px #86d9a4}.tie{background:#fef3c7;color:#92400e}.bad{background:#fee2e2;color:#991b1b}.wait{background:#eef2f7;color:#5b6675}
 .leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:#3d4757;margin-top:8px}
 .leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .grp{margin-bottom:22px}
@@ -154,12 +154,12 @@ ru:{title:'Итоги голосования · Cuza Vodă 23',org:'Счётна
  barArea:'Явка по площади',barApt:'Явка по квартирам',quorum50:'кворум 50%',
  qH:'Решения по вопросам повестки',qS:'Доля голосов от общей площади дома. Решение принято, если «ЗА» больше 50%.',
  za:'За',pr:'Против',nv:'Не голосовали',
- eH:'Выборы органов Ассоциации',eS:'Доля голосов «ЗА» от общей площади дома. Кандидат избран, если получил больше 50% и вошёл в число мест. Пунктир — порог 50%.',
+ eH:'Выборы органов Ассоциации',eS:'Выборы состоятся, если есть кворум — проголосовало больше 50% площади дома. Избираются кандидаты, набравшие больше всего голосов «ЗА» по площади, — по числу мест. Пока кворума нет, «проходит» означает, что кандидат сейчас в числе лидеров.',
  gA:'Администратор',gA2:'1 место',gC:'Совет',gC2:'7 мест',gR:'Ревизионная комиссия',gR2:'3 места',
  note:'Подсчёт ведёт счётная комиссия. Общая площадь дома — по данным кадастра. Личные данные и бюллетени не публикуются.',
  err:'Не удалось загрузить результаты. Обновите страницу.',
  cYes:'✔ Кворум есть',cNo:'⏳ Кворума пока нет',cTurn:'Явка',cAcc:'Принято',
- bOk:'принято',bNo:'не принято',bWin:'избран',bLose:'не избран',bNone:'нет голосов',loc:'ru-RU',
+ bOk:'принято',bNo:'не принято',bWin:'избран',bLose:'не избран',bNone:'нет голосов',bLead:'проходит',bOut:'не проходит',bTie:'равенство голосов',loc:'ru-RU',
  Q:{}},
 ro:{title:'Rezultatele votului · Cuza Vodă 23',org:'Comisia de numărare · Cuza\u00a0Vodă\u00a023',h1:'Rezultatele votului',sub:'Adunarea generală a proprietarilor',loading:'Se încarcă datele…',loading2:'Se încarcă rezultatele…',
  nav1:'Participare și cvorum',nav2:'Decizii',nav3:'Alegeri',footer:'Datele se actualizează automat în fiecare minut',
@@ -170,12 +170,12 @@ ro:{title:'Rezultatele votului · Cuza Vodă 23',org:'Comisia de numărare · Cu
  barArea:'Participare după suprafață',barApt:'Participare după apartamente',quorum50:'cvorum 50%',
  qH:'Decizii pe ordinea de zi',qS:'Cota voturilor din suprafața totală a blocului. Decizia este adoptată dacă voturile „PENTRU” depășesc 50%.',
  za:'Pentru',pr:'Împotrivă',nv:'Nu au votat',
- eH:'Alegerea organelor Asociației',eS:'Cota voturilor „PENTRU” din suprafața totală a blocului. Candidatul este ales dacă a obținut peste 50% și se încadrează în numărul de locuri. Linia punctată — pragul de 50%.',
+ eH:'Alegerea organelor Asociației',eS:'Alegerile sunt valabile dacă există cvorum — au votat proprietarii a peste 50% din suprafața blocului. Sunt aleși candidații cu cele mai multe voturi „PENTRU” după suprafață, în limita numărului de locuri. Până la întrunirea cvorumului, „trece” înseamnă că candidatul se află acum printre lideri.',
  gA:'Administrator',gA2:'1 loc',gC:'Consiliu',gC2:'7 locuri',gR:'Comisia de cenzori',gR2:'3 locuri',
  note:'Numărarea este efectuată de comisia de numărare. Suprafața totală a blocului — conform datelor cadastrale. Datele personale și buletinele de vot nu se publică.',
  err:'Rezultatele nu au putut fi încărcate. Reîncărcați pagina.',
  cYes:'✔ Cvorum întrunit',cNo:'⏳ Încă fără cvorum',cTurn:'Participare',cAcc:'Adoptate',
- bOk:'adoptat',bNo:'neadoptat',bWin:'ales',bLose:'neales',bNone:'fără voturi',loc:'ro-RO',
+ bOk:'adoptat',bNo:'neadoptat',bWin:'ales',bLose:'neales',bNone:'fără voturi',bLead:'trece',bOut:'nu trece',bTie:'egalitate de voturi',loc:'ro-RO',
  Q:{'1':'Constituirea Asociației','2':'Aprobarea Statutului','3':'Alegerea Administratorului','4':'Alegerea Consiliului','5':'Consiliul din 7 membri','6':'Comisia de cenzori din 3 membri','7':'Statul de personal','8':'Compensarea cheltuielilor','9':'Împuternicirile Administratorului'}}};
 var L='ru';try{var qs=(location.search+location.hash).match(/lang=(ru|ro)/);L=qs?qs[1]:(localStorage.getItem('lang')||'ru')}catch(e){}
 if(!D[L])L='ru';
@@ -188,7 +188,7 @@ function fmt(v){return Math.round(v).toLocaleString(T('loc'))}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function badge(s){var u=String(s||'').trim().toUpperCase(),c,t;
  if(u=='ПРИНЯТО'){c='ok';t=T('bOk')}else if(u=='НЕ ПРИНЯТО'){c='bad';t=T('bNo')}else if(u=='ИЗБРАН'){c='ok';t=T('bWin')}else if(u=='НЕ ИЗБРАН'){c='bad';t=T('bLose')}
- else if(u==''||u=='—'||u=='НЕТ ГОЛОСОВ'){c='wait';t=T('bNone')}else{c=u.indexOf('НЕ ')==0?'bad':'wait';t=String(s).trim()}
+ else if(u=='ПРОХОДИТ'){c='lead';t=T('bLead')}else if(u=='НЕ ПРОХОДИТ'){c='wait';t=T('bOut')}else if(u=='РАВЕНСТВО ГОЛОСОВ'){c='tie';t=T('bTie')}else if(u==''||u=='—'||u=='НЕТ ГОЛОСОВ'){c='wait';t=T('bNone')}else{c=u.indexOf('НЕ ')==0?'bad':'wait';t=String(s).trim()}
  return '<span class="badge '+c+'">'+esc(t)+'</span>'}
 function mark(lbl){return '<div class="mark">'+(lbl?'<em>'+lbl+'</em>':'')+'</div>'}
 function now(){var d=new Date();return d.toLocaleTimeString(T('loc'),{hour:'2-digit',minute:'2-digit'})}
@@ -217,7 +217,7 @@ function group(R,title,sub,a,b){
  var Ls=[];for(var r=a;r<=b;r++){var nm=cell(R,r,0);if(nm)Ls.push({nm:nm,v:num(cell(R,r,1)),res:cell(R,r,3)})}
  Ls.sort(function(x,y){return y.v-x.v});
  var h='<div class="grp"><h3>'+title+' <small class="sm">· '+sub+'</small></h3><div class="s">'+sub+'</div>';
- Ls.forEach(function(c,i){var w=String(c.res).trim().toUpperCase()=='ИЗБРАН';h+='<div class="row'+(w?' win':'')+'"><span class="r">'+(i+1)+'</span><span class="nm">'+esc(c.nm)+'</span><div class="bar"><span class="za" style="width:'+c.v*100+'%;border-radius:6px"></span>'+mark('')+'</div><span class="pc">'+pct(c.v)+'</span>'+badge(c.res)+'</div>'});
+ Ls.forEach(function(c,i){var U=String(c.res).trim().toUpperCase(),w=U=='ИЗБРАН'||U=='ПРОХОДИТ';h+='<div class="row'+(w?' win':'')+'"><span class="r">'+(i+1)+'</span><span class="nm">'+esc(c.nm)+'</span><div class="bar"><span class="za" style="width:'+c.v*100+'%;border-radius:6px"></span></div><span class="pc">'+pct(c.v)+'</span>'+badge(c.res)+'</div>'});
  return h+'</div>'}
 function elections(R){
  return '<h2>'+T('eH')+'</h2><div class="sub">'+T('eS')+'</div>'+
