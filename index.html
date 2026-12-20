@@ -124,66 +124,117 @@ html.m .chip{font-size:12.5px;padding:6px 11px}
 html.m .nav a{font-size:13px;padding:6px 11px}
 html.m main{padding:0 8px 20px;margin-top:10px}
 html.m .sec{padding:14px 12px 10px;border-radius:12px;margin-bottom:10px}
+.lang{position:absolute;top:0;right:0;display:inline-flex;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.lang button{border:0;background:transparent;color:#fff;font:600 13px/1 inherit;font-family:inherit;padding:7px 12px;border-radius:999px;cursor:pointer;opacity:.75}
+.lang button.on{background:#fff;color:#0f2a4f;opacity:1}
+html.m .lang button{font-size:12px;padding:6px 10px}
+.hero .org{padding-right:110px;min-height:36px;display:flex;align-items:center}
+html.m .hero .org{padding-right:96px;line-height:1.4}
 </style>
 </head>
 <body>
-<header class="hero"><div class="in"><div class="org">Счётная комиссия · Cuza Vodă 23</div><h1>Итоги голосования</h1><p>Общее собрание собственников</p><div class="chips" id="chips"><span class="chip"><span class="dot"></span>Загрузка данных…</span></div></div></header>
-<nav class="nav"><div class="in"><a href="#s1">Явка и кворум</a><a href="#s2">Решения</a><a href="#s3">Выборы</a></div></nav>
+<header class="hero"><div class="in"><div class="lang" role="group" aria-label="Язык / Limba"><button data-l="ru">RU</button><button data-l="ro">RO</button></div><div class="org" data-t="org"></div><h1 data-t="h1"></h1><p data-t="sub"></p><div class="chips" id="chips"><span class="chip"><span class="dot"></span><span data-t="loading"></span></span></div></div></header>
+<nav class="nav"><div class="in"><a href="#s1" data-t="nav1"></a><a href="#s2" data-t="nav2"></a><a href="#s3" data-t="nav3"></a></div></nav>
 <main>
-<section class="sec" id="s1"><div class="sub">Загрузка результатов…</div></section>
+<section class="sec" id="s1"><div class="sub" data-t="loading2"></div></section>
 <section class="sec" id="s2"></section>
 <section class="sec" id="s3"></section>
 </main>
-<footer>Данные обновляются автоматически раз в минуту</footer>
+<footer data-t="footer"></footer>
 <script>
 (function(){
 var URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vR1NIkGafYPNs3uF-3AvBOYrUd7zposIvn91rCCmnGu1zWoR3GmeC2pjdG_QZGNpfB2QkVlQs_mOVV4/pub?gid=777777&single=true&output=csv';
+var D={
+ru:{title:'Итоги голосования · Cuza Vodă 23',org:'Счётная комиссия · Cuza\u00a0Vodă\u00a023',h1:'Итоги голосования',sub:'Общее собрание собственников',loading:'Загрузка данных…',loading2:'Загрузка результатов…',
+ nav1:'Явка и кворум',nav2:'Решения',nav3:'Выборы',footer:'Данные обновляются автоматически раз в минуту',
+ live:'Результаты обновляются автоматически',dataOn:'Данные на',
+ sumH:'Явка и кворум',sumS:'Голос собственника весит столько, сколько площадь его квартиры',
+ qYes:'Кворум есть',qNo:'Кворум пока не достигнут',qYesD:'Проголосовало больше половины площади дома — собрание правомочно.',qNoD:'Нужно, чтобы проголосовало больше 50% площади дома. Сейчас — ',
+ tArea:'Явка по площади',of:'из',m2:'м²',tApt:'Проголосовало квартир',apts:'квартир',tAcc:'Принято решений',ofAgenda:'вопросов повестки',
+ barArea:'Явка по площади',barApt:'Явка по квартирам',quorum50:'кворум 50%',
+ qH:'Решения по вопросам повестки',qS:'Доля голосов от общей площади дома. Решение принято, если «ЗА» больше 50%.',
+ za:'За',pr:'Против',nv:'Не голосовали',
+ eH:'Выборы органов Ассоциации',eS:'Доля голосов «ЗА» от общей площади дома. Кандидат избран, если получил больше 50% и вошёл в число мест. Пунктир — порог 50%.',
+ gA:'Администратор',gA2:'1 место',gC:'Совет',gC2:'7 мест',gR:'Ревизионная комиссия',gR2:'3 места',
+ note:'Подсчёт ведёт счётная комиссия. Общая площадь дома — по данным кадастра. Личные данные и бюллетени не публикуются.',
+ err:'Не удалось загрузить результаты. Обновите страницу.',
+ cYes:'✔ Кворум есть',cNo:'⏳ Кворума пока нет',cTurn:'Явка',cAcc:'Принято',
+ bOk:'принято',bNo:'не принято',bWin:'избран',bLose:'не избран',bNone:'нет голосов',loc:'ru-RU',
+ Q:{}},
+ro:{title:'Rezultatele votului · Cuza Vodă 23',org:'Comisia de numărare · Cuza\u00a0Vodă\u00a023',h1:'Rezultatele votului',sub:'Adunarea generală a proprietarilor',loading:'Se încarcă datele…',loading2:'Se încarcă rezultatele…',
+ nav1:'Participare și cvorum',nav2:'Decizii',nav3:'Alegeri',footer:'Datele se actualizează automat în fiecare minut',
+ live:'Rezultatele se actualizează automat',dataOn:'Date la',
+ sumH:'Participare și cvorum',sumS:'Votul fiecărui proprietar are greutatea suprafeței apartamentului său',
+ qYes:'Cvorumul este întrunit',qNo:'Cvorumul nu este încă întrunit',qYesD:'Au votat proprietarii a peste jumătate din suprafața blocului — adunarea este deliberativă.',qNoD:'Este nevoie să voteze proprietarii a peste 50% din suprafața blocului. Acum — ',
+ tArea:'Participare după suprafață',of:'din',m2:'m²',tApt:'Apartamente care au votat',apts:'din apartamente',tAcc:'Decizii adoptate',ofAgenda:'puncte pe ordinea de zi',
+ barArea:'Participare după suprafață',barApt:'Participare după apartamente',quorum50:'cvorum 50%',
+ qH:'Decizii pe ordinea de zi',qS:'Cota voturilor din suprafața totală a blocului. Decizia este adoptată dacă voturile „PENTRU” depășesc 50%.',
+ za:'Pentru',pr:'Împotrivă',nv:'Nu au votat',
+ eH:'Alegerea organelor Asociației',eS:'Cota voturilor „PENTRU” din suprafața totală a blocului. Candidatul este ales dacă a obținut peste 50% și se încadrează în numărul de locuri. Linia punctată — pragul de 50%.',
+ gA:'Administrator',gA2:'1 loc',gC:'Consiliu',gC2:'7 locuri',gR:'Comisia de cenzori',gR2:'3 locuri',
+ note:'Numărarea este efectuată de comisia de numărare. Suprafața totală a blocului — conform datelor cadastrale. Datele personale și buletinele de vot nu se publică.',
+ err:'Rezultatele nu au putut fi încărcate. Reîncărcați pagina.',
+ cYes:'✔ Cvorum întrunit',cNo:'⏳ Încă fără cvorum',cTurn:'Participare',cAcc:'Adoptate',
+ bOk:'adoptat',bNo:'neadoptat',bWin:'ales',bLose:'neales',bNone:'fără voturi',loc:'ro-RO',
+ Q:{'1':'Constituirea Asociației','2':'Aprobarea Statutului','3':'Alegerea Administratorului','4':'Alegerea Consiliului','5':'Consiliul din 7 membri','6':'Comisia de cenzori din 3 membri','7':'Statul de personal','8':'Compensarea cheltuielilor','9':'Împuternicirile Administratorului'}}};
+var L='ru';try{var qs=(location.search+location.hash).match(/lang=(ru|ro)/);L=qs?qs[1]:(localStorage.getItem('lang')||'ru')}catch(e){}
+if(!D[L])L='ru';
+function T(k){return D[L][k]}
 var app=document.getElementById('s1');
 function csv(t){var R=[],r=[],f='',q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);R.push(r);r=[];f=''}else if(c!='\r')f+=c}r.push(f);R.push(r);return R}
 function num(s){s=String(s||'').replace(/,/g,'').replace(/\s/g,'');var p=s.indexOf('%')>-1;var v=parseFloat(s);if(isNaN(v))return 0;return p?v/100:v}
 function pct(v){return (Math.round(v*1000)/10).toFixed(1).replace('.',',')+'%'}
-function fmt(v){return Math.round(v).toLocaleString('ru-RU')}
+function fmt(v){return Math.round(v).toLocaleString(T('loc'))}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function badge(s){s=String(s||'').trim();var u=s.toUpperCase();var c=(u=='ПРИНЯТО'||u=='ИЗБРАН')?'ok':(u.indexOf('НЕ ')==0?'bad':'wait');if(s=='—'||s==''||u=='НЕТ ГОЛОСОВ'){c='wait';s='нет голосов'}return '<span class="badge '+c+'">'+esc(s)+'</span>'}
+function badge(s){var u=String(s||'').trim().toUpperCase(),c,t;
+ if(u=='ПРИНЯТО'){c='ok';t=T('bOk')}else if(u=='НЕ ПРИНЯТО'){c='bad';t=T('bNo')}else if(u=='ИЗБРАН'){c='ok';t=T('bWin')}else if(u=='НЕ ИЗБРАН'){c='bad';t=T('bLose')}
+ else if(u==''||u=='—'||u=='НЕТ ГОЛОСОВ'){c='wait';t=T('bNone')}else{c=u.indexOf('НЕ ')==0?'bad':'wait';t=String(s).trim()}
+ return '<span class="badge '+c+'">'+esc(t)+'</span>'}
 function mark(lbl){return '<div class="mark">'+(lbl?'<em>'+lbl+'</em>':'')+'</div>'}
-function meta(){var d=new Date();return '<div class="meta"><span class="live"><i></i>Результаты обновляются автоматически</span><span>Данные на '+d.toLocaleDateString('ru-RU')+', '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+'</span></div>'}
+function now(){var d=new Date();return d.toLocaleTimeString(T('loc'),{hour:'2-digit',minute:'2-digit'})}
+function meta(){var d=new Date();return '<div class="meta"><span class="live"><i></i>'+T('live')+'</span><span>'+T('dataOn')+' '+d.toLocaleDateString(T('loc'))+', '+now()+'</span></div>'}
 function cell(R,r,c){return (R[r-1]||[])[c]||''}
+function accepted(R){var a=0;for(var r=15;r<=22;r++){if(cell(R,r,4).trim().toUpperCase()=='ПРИНЯТО')a++}return a}
+function hasQ(R){return cell(R,10,1).trim().toUpperCase()=='ЕСТЬ'}
 function summary(R){
- var tot=num(cell(R,4,1)),vm=num(cell(R,5,1)),pa=num(cell(R,6,1)),na=num(cell(R,7,1)),va=num(cell(R,8,1)),pq=num(cell(R,9,1)),q=cell(R,10,1).trim();
- var acc=0;for(var r=15;r<=22;r++){if(cell(R,r,4).trim().toUpperCase()=='ПРИНЯТО')acc++}
- var yes=q.toUpperCase()=='ЕСТЬ';
- var h=meta()+'<h2>Явка и кворум</h2><div class="sub">Голос собственника весит столько, сколько площадь его квартиры</div>';
- h+='<div class="quorum '+(yes?'yes':'no')+'"><span class="ic">'+(yes?'✔':'⏳')+'</span><div><b>Кворум '+(yes?'есть':'пока не достигнут')+'</b><div class="qd" style="font-size:14px">'+(yes?'Проголосовало больше половины площади дома — собрание правомочно.':'Нужно, чтобы проголосовало больше 50% площади дома. Сейчас — '+pct(pa)+'.')+'</div></div></div>';
- h+='<div class="tiles"><div class="tile"><div class="k">Явка по площади</div><div class="v">'+pct(pa)+'</div><div class="d">'+fmt(vm)+' из '+fmt(tot)+' м²</div></div>';
- h+='<div class="tile"><div class="k">Проголосовало квартир</div><div class="v">'+fmt(va)+' <span style="font-size:18px;color:#5b6675">из '+fmt(na)+'</span></div><div class="d">'+pct(pq)+' квартир</div></div>';
- h+='<div class="tile"><div class="k">Принято решений</div><div class="v">'+acc+' <span style="font-size:18px;color:#5b6675">из 8</span></div><div class="d">вопросов повестки</div></div></div>';
- h+='<div class="blk"><div class="lbl"><span><b>Явка по площади</b></span><span>'+pct(pa)+'</span></div><div class="bar"><span class="turn" style="width:'+Math.min(100,pa*100)+'%"></span>'+mark('кворум 50%')+'</div></div>';
- h+='<div class="blk apt"><div class="lbl"><span><b>Явка по квартирам</b></span><span>'+pct(pq)+'</span></div><div class="bar"><span class="turn" style="width:'+Math.min(100,pq*100)+'%;opacity:.6"></span>'+mark('')+'</div></div>';
+ var tot=num(cell(R,4,1)),vm=num(cell(R,5,1)),pa=num(cell(R,6,1)),na=num(cell(R,7,1)),va=num(cell(R,8,1)),pq=num(cell(R,9,1)),acc=accepted(R),yes=hasQ(R),g='<span style="font-size:18px;color:#5b6675">';
+ var h=meta()+'<h2>'+T('sumH')+'</h2><div class="sub">'+T('sumS')+'</div>';
+ h+='<div class="quorum '+(yes?'yes':'no')+'"><span class="ic">'+(yes?'✔':'⏳')+'</span><div><b>'+(yes?T('qYes'):T('qNo'))+'</b><div class="qd" style="font-size:14px">'+(yes?T('qYesD'):T('qNoD')+pct(pa)+'.')+'</div></div></div>';
+ h+='<div class="tiles"><div class="tile"><div class="k">'+T('tArea')+'</div><div class="v">'+pct(pa)+'</div><div class="d">'+fmt(vm)+' '+T('of')+' '+fmt(tot)+' '+T('m2')+'</div></div>';
+ h+='<div class="tile"><div class="k">'+T('tApt')+'</div><div class="v">'+fmt(va)+' '+g+T('of')+' '+fmt(na)+'</span></div><div class="d">'+pct(pq)+' '+T('apts')+'</div></div>';
+ h+='<div class="tile"><div class="k">'+T('tAcc')+'</div><div class="v">'+acc+' '+g+T('of')+' 8</span></div><div class="d">'+T('ofAgenda')+'</div></div></div>';
+ h+='<div class="blk"><div class="lbl"><span><b>'+T('barArea')+'</b></span><span>'+pct(pa)+'</span></div><div class="bar"><span class="turn" style="width:'+Math.min(100,pa*100)+'%"></span>'+mark(T('quorum50'))+'</div></div>';
+ h+='<div class="blk apt"><div class="lbl"><span><b>'+T('barApt')+'</b></span><span>'+pct(pq)+'</span></div><div class="bar"><span class="turn" style="width:'+Math.min(100,pq*100)+'%;opacity:.6"></span>'+mark('')+'</div></div>';
  return h}
 function questions(R){
- var h='<h2>Решения по вопросам повестки</h2><div class="sub">Доля голосов от общей площади дома. Решение принято, если «ЗА» больше 50%.</div>';
- for(var r=15;r<=22;r++){var t=cell(R,r,0);if(!t)continue;var m=t.match(/^(\d+)\.\s*(.*)$/);var n=m?m[1]:'',tt=m?m[2]:t;var za=num(cell(R,r,1)),pr=num(cell(R,r,2)),nv=num(cell(R,r,3));
+ var h='<h2>'+T('qH')+'</h2><div class="sub">'+T('qS')+'</div>';
+ for(var r=15;r<=22;r++){var t=cell(R,r,0);if(!t)continue;var m=t.match(/^(\d+)\.\s*(.*)$/);var n=m?m[1]:'',tt=m?m[2]:t;if(L!='ru'&&D[L].Q[n])tt=D[L].Q[n];var za=num(cell(R,r,1)),pr=num(cell(R,r,2)),nv=num(cell(R,r,3));
   h+='<div class="card"><div class="top"><div class="t"><span class="n">'+esc(n)+'</span>'+esc(tt)+'</div>'+badge(cell(R,r,4))+'</div>';
   h+='<div class="bar"><span class="za" style="width:'+za*100+'%"></span><span class="pr" style="width:'+pr*100+'%"></span>'+mark('50%')+'</div>';
-  h+='<div class="leg"><span><i class="za"></i>За — <b>'+pct(za)+'</b></span><span><i class="pr"></i>Против — <b>'+pct(pr)+'</b></span><span class="nv"><i style="background:#e9edf2"></i>Не голосовали — '+pct(nv)+'</span></div></div>'}
+  h+='<div class="leg"><span><i class="za"></i>'+T('za')+' — <b>'+pct(za)+'</b></span><span><i class="pr"></i>'+T('pr')+' — <b>'+pct(pr)+'</b></span><span class="nv"><i style="background:#e9edf2"></i>'+T('nv')+' — '+pct(nv)+'</span></div></div>'}
  return h}
 function group(R,title,sub,a,b){
- var L=[];for(var r=a;r<=b;r++){var nm=cell(R,r,0);if(nm)L.push({nm:nm,v:num(cell(R,r,1)),res:cell(R,r,3)})}
- L.sort(function(x,y){return y.v-x.v});
+ var Ls=[];for(var r=a;r<=b;r++){var nm=cell(R,r,0);if(nm)Ls.push({nm:nm,v:num(cell(R,r,1)),res:cell(R,r,3)})}
+ Ls.sort(function(x,y){return y.v-x.v});
  var h='<div class="grp"><h3>'+title+' <small class="sm">· '+sub+'</small></h3><div class="s">'+sub+'</div>';
- L.forEach(function(c,i){var w=String(c.res).trim().toUpperCase()=='ИЗБРАН';h+='<div class="row'+(w?' win':'')+'"><span class="r">'+(i+1)+'</span><span class="nm">'+esc(c.nm)+'</span><div class="bar"><span class="za" style="width:'+c.v*100+'%;border-radius:6px"></span>'+mark('')+'</div><span class="pc">'+pct(c.v)+'</span>'+badge(c.res)+'</div>'});
+ Ls.forEach(function(c,i){var w=String(c.res).trim().toUpperCase()=='ИЗБРАН';h+='<div class="row'+(w?' win':'')+'"><span class="r">'+(i+1)+'</span><span class="nm">'+esc(c.nm)+'</span><div class="bar"><span class="za" style="width:'+c.v*100+'%;border-radius:6px"></span>'+mark('')+'</div><span class="pc">'+pct(c.v)+'</span>'+badge(c.res)+'</div>'});
  return h+'</div>'}
 function elections(R){
- return '<h2>Выборы органов Ассоциации</h2><div class="sub">Доля голосов «ЗА» от общей площади дома. Кандидат избран, если получил больше 50% и вошёл в число мест. Пунктир — порог 50%.</div>'+
- group(R,'Администратор','1 место',26,28)+group(R,'Совет','7 мест',31,41)+group(R,'Ревизионная комиссия','3 места',44,47)+
- '<div class="note">Подсчёт ведёт счётная комиссия. Общая площадь дома — по данным кадастра. Личные данные и бюллетени не публикуются.</div>'}
-function load(){fetch(URL+'&t='+Date.now()).then(function(r){return r.text()}).then(function(t){LAST=csv(t);render(LAST)}).catch(function(){if(!LAST){app.innerHTML='<div class="err">Не удалось загрузить результаты. Обновите страницу.</div>';}})}
+ return '<h2>'+T('eH')+'</h2><div class="sub">'+T('eS')+'</div>'+
+ group(R,T('gA'),T('gA2'),26,28)+group(R,T('gC'),T('gC2'),31,41)+group(R,T('gR'),T('gR2'),44,47)+
+ '<div class="note">'+T('note')+'</div>'}
+function chips(R){var pa=num(cell(R,6,1)),q=hasQ(R);
+ return '<span class="chip '+(q?'q-yes':'q-no')+'">'+(q?T('cYes'):T('cNo'))+'</span><span class="chip">'+T('cTurn')+' <b>'+pct(pa)+'</b></span><span class="chip">'+T('cAcc')+' <b>'+accepted(R)+' '+T('of')+' 8</b></span><span class="chip"><span class="dot"></span>'+now()+'</span>'}
+function statics(){document.documentElement.lang=L;document.title=T('title');
+ [].forEach.call(document.querySelectorAll('[data-t]'),function(e){e.textContent=T(e.getAttribute('data-t'))});
+ [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.className=b.getAttribute('data-l')==L?'on':'';b.setAttribute('aria-pressed',b.getAttribute('data-l')==L)})}
+function setLang(l){L=l;try{localStorage.setItem('lang',l)}catch(e){}try{history.replaceState(null,'',l=='ru'?location.pathname:location.pathname+'?lang='+l)}catch(e){}statics();if(LAST)render(LAST)}
+[].forEach.call(document.querySelectorAll('.lang button'),function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-l'))})});
+function load(){fetch(URL+'&t='+Date.now()).then(function(r){return r.text()}).then(function(t){LAST=csv(t);render(LAST)}).catch(function(){if(!LAST){app.innerHTML='<div class="err">'+T('err')+'</div>'}})}
 var M=null,LAST=null;
 function fit(){var m=window.innerWidth<560;if(m!==M){M=m;document.documentElement.className=m?'m':''}}
-function chips(R){var pa=num(cell(R,6,1)),q=cell(R,10,1).trim().toUpperCase()=='ЕСТЬ',acc=0;for(var r=15;r<=22;r++){if(cell(R,r,4).trim().toUpperCase()=='ПРИНЯТО')acc++}var d=new Date();
- return '<span class="chip '+(q?'q-yes':'q-no')+'">'+(q?'✔ Кворум есть':'⏳ Кворума пока нет')+'</span><span class="chip">Явка <b>'+pct(pa)+'</b></span><span class="chip">Принято <b>'+acc+' из 8</b></span><span class="chip"><span class="dot"></span>'+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+'</span>'}
 function render(R){document.getElementById('chips').innerHTML=chips(R);document.getElementById('s1').innerHTML=summary(R);document.getElementById('s2').innerHTML=questions(R);document.getElementById('s3').innerHTML=elections(R)}
-fit();window.addEventListener('resize',fit);
+statics();fit();window.addEventListener('resize',fit);
 load();setInterval(load,60000);
 })();
 </script>
