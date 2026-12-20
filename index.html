@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Итоги голосования · Cuza Vodă 23</title>
+<meta name="description" content="Итоги общего собрания собственников Cuza Vodă 23: явка, кворум, решения и выборы. Обновляется автоматически.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#1b2533;background:#f1f4f8;-webkit-font-smoothing:antialiased}
+
+.meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:#5b6675;border-bottom:1px solid #e3e7ed;padding-bottom:10px;margin-bottom:18px}
+.live{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#0b6b3a}
+.live i{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 rgba(22,163,74,.6);animation:p 2s infinite}
+@keyframes p{70%{box-shadow:0 0 0 8px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+h2{font-size:22px;font-weight:700;color:#0f2a4f;margin:4px 0 4px}
+.sub{font-size:14px;color:#5b6675;margin-bottom:16px}
+.quorum{display:flex;align-items:center;gap:14px;border-radius:10px;padding:14px 18px;margin-bottom:16px;border:1px solid}
+.quorum.yes{background:#ecfdf3;border-color:#a7e3bd;color:#0b6b3a}
+.quorum.no{background:#fff7ed;border-color:#f5c99b;color:#9a4a07}
+.quorum b{font-size:18px}
+.quorum .ic{font-size:26px;line-height:1}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.tile{border:1px solid #e3e7ed;border-radius:10px;padding:14px 16px;background:#f8fafc}
+.tile .k{font-size:13px;color:#5b6675;margin-bottom:6px}
+.tile .v{font-size:30px;font-weight:700;color:#0f2a4f;line-height:1.1}
+.tile .d{font-size:13px;color:#5b6675;margin-top:4px}
+.bar{position:relative;height:26px;border-radius:6px;background:#e9edf2;overflow:visible;display:flex}
+.bar span{height:100%;display:block}
+.bar span:first-child{border-radius:6px 0 0 6px}
+.za{background:#16a34a}.pr{background:#dc2626}.turn{background:#1d4ed8}
+.mark{position:absolute;top:-5px;bottom:-5px;left:50%;border-left:2px dashed #0f2a4f}
+.mark em{position:absolute;top:-18px;left:4px;font-size:11px;font-style:normal;color:#0f2a4f;white-space:nowrap;font-weight:600}
+.blk{margin-bottom:14px}
+.blk .lbl{display:flex;justify-content:space-between;font-size:14px;margin-bottom:22px}
+.card{border:1px solid #e3e7ed;border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:22px}
+.card .t{font-size:16px;font-weight:600;color:#0f2a4f}
+.n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#0f2a4f;color:#fff;font-size:13px;font-weight:700;margin-right:8px}
+.badge{flex:none;font-size:12px;font-weight:700;letter-spacing:.3px;padding:5px 10px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
+.ok{background:#dcfce7;color:#0b6b3a}.bad{background:#fee2e2;color:#991b1b}.wait{background:#eef2f7;color:#5b6675}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:#3d4757;margin-top:8px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.grp{margin-bottom:22px}
+.grp h3{font-size:17px;color:#0f2a4f;margin-bottom:2px}
+.grp .s{font-size:13px;color:#5b6675;margin-bottom:12px}
+.row{display:grid;grid-template-columns:28px 1fr 1.3fr 58px 120px;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #eef1f5;font-size:14px}
+.row .r{color:#5b6675;font-weight:600;text-align:center}
+.row .nm{font-weight:600}
+.row .pc{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.row .bar{height:12px}
+.row .mark{top:-4px;bottom:-4px}
+.row.win{background:#f3fbf6}
+.note{font-size:12px;color:#6b7684;border-top:1px solid #e3e7ed;padding-top:10px;margin-top:6px;line-height:1.5}
+.err{padding:20px;color:#991b1b}
+
+html.m .meta{font-size:11px;padding-bottom:7px;margin-bottom:10px}
+html.m .meta .t2{display:none}
+html.m h2{font-size:19px;margin:0 0 3px}
+html.m .sub{font-size:12.5px;margin-bottom:10px;line-height:1.35}
+html.m .quorum{padding:7px 10px;gap:8px;margin-bottom:8px;border-radius:8px}
+html.m .quorum b{font-size:15px}
+html.m .quorum .ic{font-size:16px}
+html.m .quorum .qd{font-size:12.5px!important}
+html.m .tiles{gap:6px;margin-bottom:8px}
+html.m .tile{padding:7px 8px;border-radius:8px}
+html.m .tile .k{font-size:10.5px;margin-bottom:2px;line-height:1.2}
+html.m .tile .v{font-size:22px}
+html.m .tile .v span{font-size:12px!important}
+html.m .tile .d{font-size:10.5px;margin-top:2px}
+html.m .blk{margin-bottom:6px}
+html.m .blk .lbl{font-size:12.5px;margin-bottom:16px}
+html.m .bar{height:12px;border-radius:4px}
+html.m .mark{top:-3px;bottom:-3px}
+html.m .mark em{font-size:9px;top:-13px}
+html.m .card{padding:10px 11px;margin-bottom:7px;border-radius:9px}
+html.m .card .top{margin-bottom:17px;align-items:center}
+html.m .card .t{font-size:13.5px;line-height:1.3}
+html.m .n{min-width:18px;height:18px;line-height:18px;font-size:10px;margin-right:5px}
+html.m .badge{font-size:10px;padding:3px 6px;letter-spacing:0}
+html.m .leg{font-size:11.5px;gap:8px;margin-top:5px}
+html.m .leg i{width:8px;height:8px;margin-right:3px}
+html.m .grp{margin-bottom:12px}
+html.m .grp h3{font-size:15px;margin-bottom:2px}
+html.m .grp h3 small{font-weight:400;color:#5b6675;font-size:11px}
+html.m .grp .s{display:none}
+.grp h3 .sm{display:none}html.m .grp h3 .sm{display:inline}
+html.m .row{grid-template-columns:16px 1fr 52px 40px 84px;gap:6px;padding:6px 0;font-size:12.5px}
+html.m .row .bar{height:8px}
+html.m .row .badge{text-align:center}
+html.m .note{font-size:11.5px;padding-top:8px;margin-top:4px}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.hero{background:linear-gradient(135deg,#0b1f3f 0%,#14396e 100%);color:#fff;text-align:center;padding:44px 16px 40px}
+.hero .org{font-size:13px;letter-spacing:.4px;opacity:.8;margin-bottom:12px}
+.hero h1{font-size:40px;font-weight:600;letter-spacing:-.5px;line-height:1.1}
+.hero p{font-size:16px;opacity:.9;margin-top:10px}
+main{max-width:800px;margin:-22px auto 0;padding:0 12px 32px}
+.sec{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(15,42,79,.08),0 6px 20px rgba(15,42,79,.06);padding:22px 20px 16px;margin-bottom:16px}
+footer{text-align:center;font-size:12px;color:#6b7684;padding:0 16px 28px}
+html.m .hero{padding:28px 12px 30px}
+html.m .hero h1{font-size:28px}
+html.m .hero p{font-size:13px}
+html.m main{padding:0 8px 20px;margin-top:-16px}
+html.m .sec{padding:14px 12px 10px;border-radius:12px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="org">Счётная комиссия · Cuza Vodă 23</div><h1>Итоги голосования</h1><p>Общее собрание собственников</p></header>
+<main>
+<section class="sec" id="s1"><div class="sub">Загрузка результатов…</div></section>
+<section class="sec" id="s2"></section>
+<section class="sec" id="s3"></section>
+</main>
+<footer>Данные обновляются автоматически раз в минуту</footer>
+<script>
+(function(){
+var URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vR1NIkGafYPNs3uF-3AvBOYrUd7zposIvn91rCCmnGu1zWoR3GmeC2pjdG_QZGNpfB2QkVlQs_mOVV4/pub?gid=777777&single=true&output=csv';
+var app=document.getElementById('s1');
+function csv(t){var R=[],r=[],f='',q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);R.push(r);r=[];f=''}else if(c!='\r')f+=c}r.push(f);R.push(r);return R}
+function num(s){s=String(s||'').replace(/,/g,'').replace(/\s/g,'');var p=s.indexOf('%')>-1;var v=parseFloat(s);if(isNaN(v))return 0;return p?v/100:v}
+function pct(v){return (Math.round(v*1000)/10).toFixed(1).replace('.',',')+'%'}
+function fmt(v){return Math.round(v).toLocaleString('ru-RU')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function badge(s){s=String(s||'').trim();var u=s.toUpperCase();var c=(u=='ПРИНЯТО'||u=='ИЗБРАН')?'ok':(u.indexOf('НЕ ')==0?'bad':'wait');if(s=='—'||s==''||u=='НЕТ ГОЛОСОВ'){c='wait';s='нет голосов'}return '<span class="badge '+c+'">'+esc(s)+'</span>'}
+function mark(lbl){return '<div class="mark">'+(lbl?'<em>'+lbl+'</em>':'')+'</div>'}
+function meta(){var d=new Date();return '<div class="meta"><span class="live"><i></i>Результаты обновляются автоматически</span><span>Данные на '+d.toLocaleDateString('ru-RU')+', '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+'</span></div>'}
+function cell(R,r,c){return (R[r-1]||[])[c]||''}
+function summary(R){
+ var tot=num(cell(R,4,1)),vm=num(cell(R,5,1)),pa=num(cell(R,6,1)),na=num(cell(R,7,1)),va=num(cell(R,8,1)),pq=num(cell(R,9,1)),q=cell(R,10,1).trim();
+ var acc=0;for(var r=15;r<=22;r++){if(cell(R,r,4).trim().toUpperCase()=='ПРИНЯТО')acc++}
+ var yes=q.toUpperCase()=='ЕСТЬ';
+ var h=meta()+'<h2>Явка и кворум</h2><div class="sub">Голос собственника весит столько, сколько площадь его квартиры</div>';
+ h+='<div class="quorum '+(yes?'yes':'no')+'"><span class="ic">'+(yes?'✔':'⏳')+'</span><div><b>Кворум '+(yes?'есть':'пока не достигнут')+'</b><div class="qd" style="font-size:14px">'+(yes?'Проголосовало больше половины площади дома — собрание правомочно.':'Нужно, чтобы проголосовало больше 50% площади дома. Сейчас — '+pct(pa)+'.')+'</div></div></div>';
+ h+='<div class="tiles"><div class="tile"><div class="k">Явка по площади</div><div class="v">'+pct(pa)+'</div><div class="d">'+fmt(vm)+' из '+fmt(tot)+' м²</div></div>';
+ h+='<div class="tile"><div class="k">Проголосовало квартир</div><div class="v">'+fmt(va)+' <span style="font-size:18px;color:#5b6675">из '+fmt(na)+'</span></div><div class="d">'+pct(pq)+' квартир</div></div>';
+ h+='<div class="tile"><div class="k">Принято решений</div><div class="v">'+acc+' <span style="font-size:18px;color:#5b6675">из 8</span></div><div class="d">вопросов повестки</div></div></div>';
+ h+='<div class="blk"><div class="lbl"><span><b>Явка по площади</b></span><span>'+pct(pa)+'</span></div><div class="bar"><span class="turn" style="width:'+Math.min(100,pa*100)+'%"></span>'+mark('кворум 50%')+'</div></div>';
+ h+='<div class="blk apt"><div class="lbl"><span><b>Явка по квартирам</b></span><span>'+pct(pq)+'</span></div><div class="bar"><span class="turn" style="width:'+Math.min(100,pq*100)+'%;opacity:.6"></span>'+mark('')+'</div></div>';
+ return h}
+function questions(R){
+ var h='<h2>Решения по вопросам повестки</h2><div class="sub">Доля голосов от общей площади дома. Решение принято, если «ЗА» больше 50%.</div>';
+ for(var r=15;r<=22;r++){var t=cell(R,r,0);if(!t)continue;var m=t.match(/^(\d+)\.\s*(.*)$/);var n=m?m[1]:'',tt=m?m[2]:t;var za=num(cell(R,r,1)),pr=num(cell(R,r,2)),nv=num(cell(R,r,3));
+  h+='<div class="card"><div class="top"><div class="t"><span class="n">'+esc(n)+'</span>'+esc(tt)+'</div>'+badge(cell(R,r,4))+'</div>';
+  h+='<div class="bar"><span class="za" style="width:'+za*100+'%"></span><span class="pr" style="width:'+pr*100+'%"></span>'+mark('50%')+'</div>';
+  h+='<div class="leg"><span><i class="za"></i>За — <b>'+pct(za)+'</b></span><span><i class="pr"></i>Против — <b>'+pct(pr)+'</b></span><span class="nv"><i style="background:#e9edf2"></i>Не голосовали — '+pct(nv)+'</span></div></div>'}
+ return h}
+function group(R,title,sub,a,b){
+ var L=[];for(var r=a;r<=b;r++){var nm=cell(R,r,0);if(nm)L.push({nm:nm,v:num(cell(R,r,1)),res:cell(R,r,3)})}
+ L.sort(function(x,y){return y.v-x.v});
+ var h='<div class="grp"><h3>'+title+' <small class="sm">· '+sub+'</small></h3><div class="s">'+sub+'</div>';
+ L.forEach(function(c,i){var w=String(c.res).trim().toUpperCase()=='ИЗБРАН';h+='<div class="row'+(w?' win':'')+'"><span class="r">'+(i+1)+'</span><span class="nm">'+esc(c.nm)+'</span><div class="bar"><span class="za" style="width:'+c.v*100+'%;border-radius:6px"></span>'+mark('')+'</div><span class="pc">'+pct(c.v)+'</span>'+badge(c.res)+'</div>'});
+ return h+'</div>'}
+function elections(R){
+ return '<h2>Выборы органов Ассоциации</h2><div class="sub">Доля голосов «ЗА» от общей площади дома. Кандидат избран, если получил больше 50% и вошёл в число мест. Пунктир — порог 50%.</div>'+
+ group(R,'Администратор','1 место',26,28)+group(R,'Совет','7 мест',31,41)+group(R,'Ревизионная комиссия','3 места',44,47)+
+ '<div class="note">Подсчёт ведёт счётная комиссия. Общая площадь дома — по данным кадастра. Личные данные и бюллетени не публикуются.</div>'}
+function load(){fetch(URL+'&t='+Date.now()).then(function(r){return r.text()}).then(function(t){LAST=csv(t);render(LAST)}).catch(function(){if(!LAST){app.innerHTML='<div class="err">Не удалось загрузить результаты. Обновите страницу.</div>';}})}
+var M=null,LAST=null;
+function fit(){var m=window.innerWidth<560;if(m!==M){M=m;document.documentElement.className=m?'m':''}}
+function render(R){document.getElementById('s1').innerHTML=summary(R);document.getElementById('s2').innerHTML=questions(R);document.getElementById('s3').innerHTML=elections(R)}
+fit();window.addEventListener('resize',fit);
+load();setInterval(load,60000);
+})();
+</script>
+</body>
+</html>
