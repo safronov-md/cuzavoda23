@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Итоги голосования · Cuza Vodă 23</title>
+<meta property="og:image" content="https://safronov-md.github.io/cuzavoda23/hero.jpg">
+<meta property="og:title" content="Итоги голосования · Cuza Vodă 23">
 <meta name="description" content="Итоги общего собрания собственников Cuza Vodă 23: явка, кворум, решения и выборы. Обновляется автоматически.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -92,22 +94,41 @@ html.m .row .badge{text-align:center}
 html.m .note{font-size:11.5px;padding-top:8px;margin-top:4px}
 
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.hero{background:linear-gradient(135deg,#0b1f3f 0%,#14396e 100%);color:#fff;text-align:center;padding:44px 16px 40px}
-.hero .org{font-size:13px;letter-spacing:.4px;opacity:.8;margin-bottom:12px}
-.hero h1{font-size:40px;font-weight:600;letter-spacing:-.5px;line-height:1.1}
-.hero p{font-size:16px;opacity:.9;margin-top:10px}
-main{max-width:800px;margin:-22px auto 0;padding:0 12px 32px}
+.hero{position:relative;color:#fff;background:#0a2357 url(hero.jpg) right bottom/cover no-repeat;min-height:400px;padding:56px 24px 64px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,30,74,.92) 0%,rgba(9,30,74,.7) 45%,rgba(9,30,74,0) 75%)}
+.hero .in{position:relative;max-width:800px;margin:0 auto}
+.hero .org{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;opacity:.75;margin-bottom:14px}
+.hero h1{font-size:48px;font-weight:700;letter-spacing:-1px;line-height:1.05}
+.hero p{font-size:17px;opacity:.88;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:14px;white-space:nowrap}
+.chip b{font-weight:700}
+.chip.q-yes{background:rgba(22,163,74,.85);border-color:rgba(255,255,255,.3)}
+.chip.q-no{background:rgba(234,138,22,.85);border-color:rgba(255,255,255,.3)}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(241,244,248,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #e3e7ed}
+.nav .in{max-width:800px;margin:0 auto;padding:8px 12px;display:flex;gap:6px;overflow-x:auto}
+.nav a{flex:none;text-decoration:none;color:#0f2a4f;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px}
+.nav a:hover{background:#e3e9f2}
+.sec{scroll-margin-top:60px}
+main{max-width:800px;margin:16px auto 0;padding:0 12px 32px}
 .sec{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(15,42,79,.08),0 6px 20px rgba(15,42,79,.06);padding:22px 20px 16px;margin-bottom:16px}
 footer{text-align:center;font-size:12px;color:#6b7684;padding:0 16px 28px}
-html.m .hero{padding:28px 12px 30px}
-html.m .hero h1{font-size:28px}
-html.m .hero p{font-size:13px}
-html.m main{padding:0 8px 20px;margin-top:-16px}
+html.m .hero{min-height:400px;padding:36px 18px 40px;background-image:url(hero-m.jpg);background-position:72% bottom}
+html.m .hero:before{background:linear-gradient(180deg,rgba(9,30,74,.9) 0%,rgba(9,30,74,.65) 50%,rgba(9,30,74,.15) 100%)}
+html.m .hero h1{font-size:34px}
+html.m .hero p{font-size:14px}
+html.m .hero .org{font-size:11px}
+html.m .chips{gap:6px;margin-top:18px}
+html.m .chip{font-size:12.5px;padding:6px 11px}
+html.m .nav a{font-size:13px;padding:6px 11px}
+html.m main{padding:0 8px 20px;margin-top:10px}
 html.m .sec{padding:14px 12px 10px;border-radius:12px;margin-bottom:10px}
 </style>
 </head>
 <body>
-<header class="hero"><div class="org">Счётная комиссия · Cuza Vodă 23</div><h1>Итоги голосования</h1><p>Общее собрание собственников</p></header>
+<header class="hero"><div class="in"><div class="org">Счётная комиссия · Cuza Vodă 23</div><h1>Итоги голосования</h1><p>Общее собрание собственников</p><div class="chips" id="chips"><span class="chip"><span class="dot"></span>Загрузка данных…</span></div></div></header>
+<nav class="nav"><div class="in"><a href="#s1">Явка и кворум</a><a href="#s2">Решения</a><a href="#s3">Выборы</a></div></nav>
 <main>
 <section class="sec" id="s1"><div class="sub">Загрузка результатов…</div></section>
 <section class="sec" id="s2"></section>
@@ -159,7 +180,9 @@ function elections(R){
 function load(){fetch(URL+'&t='+Date.now()).then(function(r){return r.text()}).then(function(t){LAST=csv(t);render(LAST)}).catch(function(){if(!LAST){app.innerHTML='<div class="err">Не удалось загрузить результаты. Обновите страницу.</div>';}})}
 var M=null,LAST=null;
 function fit(){var m=window.innerWidth<560;if(m!==M){M=m;document.documentElement.className=m?'m':''}}
-function render(R){document.getElementById('s1').innerHTML=summary(R);document.getElementById('s2').innerHTML=questions(R);document.getElementById('s3').innerHTML=elections(R)}
+function chips(R){var pa=num(cell(R,6,1)),q=cell(R,10,1).trim().toUpperCase()=='ЕСТЬ',acc=0;for(var r=15;r<=22;r++){if(cell(R,r,4).trim().toUpperCase()=='ПРИНЯТО')acc++}var d=new Date();
+ return '<span class="chip '+(q?'q-yes':'q-no')+'">'+(q?'✔ Кворум есть':'⏳ Кворума пока нет')+'</span><span class="chip">Явка <b>'+pct(pa)+'</b></span><span class="chip">Принято <b>'+acc+' из 8</b></span><span class="chip"><span class="dot"></span>'+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+'</span>'}
+function render(R){document.getElementById('chips').innerHTML=chips(R);document.getElementById('s1').innerHTML=summary(R);document.getElementById('s2').innerHTML=questions(R);document.getElementById('s3').innerHTML=elections(R)}
 fit();window.addEventListener('resize',fit);
 load();setInterval(load,60000);
 })();
