@@ -150,7 +150,7 @@ ru:{title:'Итоги голосования · Cuza Vodă 23',org:'Счётна
  live:'Результаты обновляются автоматически',dataOn:'Данные на',
  sumH:'Явка и кворум',sumS:'Каждое помещение — один голос (1 к 1)',
  qYes:'Кворум есть',qNo:'Кворум пока не достигнут',qYesD:'Проголосовало {N} помещений или больше — кворум есть, собрание правомочно.',qNoD:'Для кворума нужно минимум {N} помещений (25% + 1); больше — тоже подходит. Сейчас проголосовало — ',
- tArea:'Явка',of:'из',m2:'м²',tApt:'Проголосовало помещений',apts:'помещений',tQ:'Кворум',qOth:'Для принятия нужно, чтобы «ЗА» было больше половины проголосовавших (50% + 1).',un:'пом.',ofAll:'всех помещений',tQd:'минимум помещений (25% + 1)',tAcc:'Принято решений',ofAgenda:'вопросов повестки',
+ tArea:'Явка',of:'из',m2:'м²',tApt:'Проголосовало помещений',apts:'помещений',tQ:'Кворум',procH:'Обработка бюллетеней',procD:'внесено {N} из {T} собранных',procChip:'Внесено бюллетеней',qOth:'Для принятия нужно, чтобы «ЗА» было больше половины проголосовавших (50% + 1).',un:'пом.',ofAll:'всех помещений',tQd:'минимум помещений (25% + 1)',tAcc:'Принято решений',ofAgenda:'вопросов повестки',
  barApt:'Явка по помещениям',quorumN:'минимум {N}',needN:'минимум {N}',q12:'Для принятия нужно минимум {N} голосов «ЗА» (25% всех помещений + 1) — больше тоже подходит. Шкала — все {T} помещений дома.',
  qH:'Решения по вопросам повестки',qS:'Вопросы 1–2 (Ассоциация и Устав) принимаются, если «ЗА» набрали минимум 25% всех помещений + 1 — это нижняя граница, больше тоже подходит. Остальные вопросы — если «ЗА» больше половины проголосовавших (50% + 1). Результат объявят после обработки всех бюллетеней и при кворуме.',
  za:'За',pr:'Против',nv:'Не отметили',
@@ -166,7 +166,7 @@ ro:{title:'Rezultatele votului · Cuza Vodă 23',org:'Comisia de numărare · Cu
  live:'Rezultatele se actualizează automat',dataOn:'Date la',
  sumH:'Participare și cvorum',sumS:'Fiecare unitate — un vot (1 la 1)',
  qYes:'Cvorumul este întrunit',qNo:'Cvorumul nu este încă întrunit',qYesD:'Au votat {N} unități sau mai multe — cvorumul este întrunit, adunarea este deliberativă.',qNoD:'Pentru cvorum sunt necesare minimum {N} unități (25% + 1); mai multe — de asemenea. Acum au votat — ',
- tArea:'Participare',of:'din',m2:'m²',tApt:'Unități care au votat',apts:'din unități',tQ:'Cvorum',qOth:'Pentru adoptare, „PENTRU” trebuie să fie mai mult de jumătate din cei care au votat (50% + 1).',un:'unit.',ofAll:'din toate unitățile',tQd:'minimum de unități (25% + 1)',tAcc:'Decizii adoptate',ofAgenda:'puncte pe ordinea de zi',
+ tArea:'Participare',of:'din',m2:'m²',tApt:'Unități care au votat',apts:'din unități',tQ:'Cvorum',procH:'Procesarea buletinelor',procD:'introduse {N} din {T} colectate',procChip:'Buletine introduse',qOth:'Pentru adoptare, „PENTRU” trebuie să fie mai mult de jumătate din cei care au votat (50% + 1).',un:'unit.',ofAll:'din toate unitățile',tQd:'minimum de unități (25% + 1)',tAcc:'Decizii adoptate',ofAgenda:'puncte pe ordinea de zi',
  barApt:'Participare după unități',quorumN:'minimum {N}',needN:'minimum {N}',q12:'Pentru adoptare sunt necesare minimum {N} voturi „PENTRU” (25% din toate unitățile + 1) — mai multe, de asemenea. Scala — toate cele {T} unități ale blocului.',
  qH:'Decizii pe ordinea de zi',qS:'Punctele 1–2 (Asociația și Statutul) se adoptă dacă „PENTRU” au votat minimum 25% din toate unitățile + 1 — este pragul minim, mai multe sunt de asemenea suficiente. Celelalte puncte — dacă „PENTRU” sunt mai mult de jumătate din cei care au votat (50% + 1). Rezultatul va fi anunțat după procesarea tuturor buletinelor și în prezența cvorumului.',
  za:'Pentru',pr:'Împotrivă',nv:'Fără opțiune',
@@ -205,6 +205,8 @@ function summary(R){
  h+='<div class="tiles"><div class="tile"><div class="k">'+T('tApt')+'</div><div class="v">'+fmt(va)+' '+g+T('of')+' '+fmt(na)+'</span></div><div class="d">'+pct(pq)+' '+T('apts')+'</div></div>';
  h+='<div class="tile"><div class="k">'+T('tQ')+'</div><div class="v">'+fmt(qn)+'</div><div class="d">'+TN('tQd',qn)+'</div></div>';
  h+='<div class="tile"><div class="k">'+T('tAcc')+'</div>'+(isFinal(R)?'<div class="v">'+acc+' '+g+T('of')+' 8</span></div><div class="d">'+T('ofAgenda')+'</div>':'<div class="v">—</div><div class="d">'+T('afterCount')+'</div>')+'</div></div>';
+ var col=num(cell(R,11,1)),ent=num(cell(R,13,1));
+ if(col>0)h+='<div class="blk"><div class="lbl"><span><b>'+T('procH')+'</b></span><span>'+TN('procD',ent,col)+'</span></div><div class="bar"><span class="turn" style="width:'+Math.min(100,ent/col*100)+'%;background:#64748b"></span></div></div>';
  h+='<div class="blk"><div class="lbl"><span><b>'+T('barApt')+'</b></span><span>'+pct(pq)+'</span></div><div class="bar"><span class="turn" style="width:'+Math.min(100,pq*100)+'%"></span>'+markAt(na?qn/na:0,TN('quorumN',qn))+'</div></div>';
  return h}
 function markAt(f,lbl){f=Math.max(0,Math.min(1,f));return '<div class="mark" style="left:'+f*100+'%">'+(lbl?'<em'+(f>.75?' style="left:auto;right:4px"':'')+'>'+lbl+'</em>':'')+'</div>'}
@@ -232,7 +234,7 @@ function elections(R){
  group(R,T('gA'),T('gA2'),26,28)+group(R,T('gC'),T('gC2'),31,41)+group(R,T('gR'),T('gR2'),44,47)+
  '<div class="note">'+T('note')+'</div>'}
 function chips(R){var pa=num(cell(R,6,1)),q=hasQ(R);
- return '<span class="chip '+(q?'q-yes':'q-no')+'">'+(q?T('cYes'):T('cNo'))+'</span><span class="chip">'+T('cTurn')+' <b>'+pct(pa)+'</b></span>'+(isFinal(R)?'<span class="chip">'+T('cAcc')+' <b>'+accepted(R)+' '+T('of')+' 8</b></span>':'<span class="chip">'+T('cCount')+'</span>')+'<span class="chip"><span class="dot"></span>'+now()+'</span>'}
+ return '<span class="chip '+(q?'q-yes':'q-no')+'">'+(q?T('cYes'):T('cNo'))+'</span><span class="chip">'+T('cTurn')+' <b>'+pct(pa)+'</b></span>'+(isFinal(R)?'<span class="chip">'+T('cAcc')+' <b>'+accepted(R)+' '+T('of')+' 8</b></span>':'<span class="chip">'+(num(cell(R,11,1))>0?T('procChip')+' <b>'+fmt(num(cell(R,13,1)))+' '+T('of')+' '+fmt(num(cell(R,11,1)))+'</b>':T('cCount'))+'</span>')+'<span class="chip"><span class="dot"></span>'+now()+'</span>'}
 function statics(){document.documentElement.lang=L;document.title=T('title');
  [].forEach.call(document.querySelectorAll('[data-t]'),function(e){e.textContent=T(e.getAttribute('data-t'))});
  [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.className=b.getAttribute('data-l')==L?'on':'';b.setAttribute('aria-pressed',b.getAttribute('data-l')==L)})}
