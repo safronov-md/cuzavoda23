@@ -280,7 +280,8 @@ function statics(){document.documentElement.lang=L;document.title=T('title');
  [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.className=b.getAttribute('data-l')==L?'on':'';b.setAttribute('aria-pressed',b.getAttribute('data-l')==L)})}
 function setLang(l){L=l;try{localStorage.setItem('lang',l)}catch(e){}try{history.replaceState(null,'',l=='ru'?location.pathname:location.pathname+'?lang='+l)}catch(e){}statics();if(LAST)render(LAST)}
 [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-l'))})});
-function load(){fetch(URL+'&t='+Date.now()).then(function(r){return r.text()}).then(function(t){LAST=csv(t);render(LAST)}).catch(function(){if(!LAST){app.innerHTML='<div class="err">'+T('err')+'</div>'}})}
+function ver(R){return num(cell(R,55,1))||0}
+function load(){fetch(URL+'&t='+Date.now()).then(function(r){return r.text()}).then(function(t){var R=csv(t);if(LAST&&ver(R)<ver(LAST))return;LAST=R;render(LAST)}).catch(function(){if(!LAST){app.innerHTML='<div class="err">'+T('err')+'</div>'}})}
 var M=null,LAST=null;
 function fit(){var m=window.innerWidth<560;if(m!==M){M=m;document.documentElement.className=m?'m':''}}
 function render(R){document.getElementById('chips').innerHTML=chips(R);document.getElementById('s1').innerHTML=summary(R);document.getElementById('s2').innerHTML=questions(R);document.getElementById('s3').innerHTML=elections(R)}
