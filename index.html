@@ -148,15 +148,15 @@ var D={
 ru:{title:'Итоги голосования · Cuza Vodă 23',org:'Счётная комиссия · Cuza\u00a0Vodă\u00a023',h1:'Итоги голосования',sub:'Общее собрание собственников',loading:'Загрузка данных…',loading2:'Загрузка результатов…',
  nav1:'Явка и кворум',nav2:'Решения',nav3:'Выборы',footer:'Данные обновляются автоматически раз в минуту',
  live:'Результаты обновляются автоматически',dataOn:'Данные на',
- sumH:'Явка и кворум',sumS:'Голос собственника весит столько, сколько площадь его помещения',
- qYes:'Кворум есть',qNo:'Кворум пока не достигнут',qYesD:'Проголосовало больше половины площади дома — собрание правомочно.',qNoD:'Нужно, чтобы проголосовало больше 50% площади дома. Сейчас — ',
- tArea:'Явка по площади',of:'из',m2:'м²',tApt:'Проголосовало помещений',apts:'помещений',tAcc:'Принято решений',ofAgenda:'вопросов повестки',
- barArea:'Явка по площади',barApt:'Явка по помещениям',quorum50:'кворум 50%',
- qH:'Решения по вопросам повестки',qS:'Доля голосов от площади проголосовавших. По Уставу (п. 13.5) решение принято, если «ЗА» больше 50% голосов участвующих. Результат объявят после обработки всех бюллетеней и при кворуме.',
+ sumH:'Явка и кворум',sumS:'Каждое помещение — один голос (1 к 1)',
+ qYes:'Кворум есть',qNo:'Кворум пока не достигнут',qYesD:'Проголосовало не меньше 25% помещений + 1 — собрание правомочно.',qNoD:'Нужно, чтобы проголосовало не меньше {N} помещений (25% + 1). Сейчас — ',
+ tArea:'Явка',of:'из',m2:'м²',tApt:'Проголосовало помещений',apts:'помещений',tQ:'Кворум',tQd:'нужно не меньше {N} помещений',tAcc:'Принято решений',ofAgenda:'вопросов повестки',
+ barApt:'Явка по помещениям',quorumN:'кворум {N}',needN:'нужно {N}',q12:'Принимается, если «ЗА» не меньше {N} помещений (25% + 1 от всех помещений дома).',
+ qH:'Решения по вопросам повестки',qS:'Доля голосов от числа проголосовавших помещений. Вопросы 1–2 принимаются, если «ЗА» не меньше 25% всех помещений + 1; остальные — если «ЗА» 50% + 1 от проголосовавших. Результат объявят после обработки всех бюллетеней и при кворуме.',
  za:'За',pr:'Против',nv:'Не отметили',
- eH:'Выборы органов Ассоциации',eS:'Доля голосов «ЗА» от площади проголосовавших. Кандидат избран, если «ЗА» больше 50% голосов участвующих (п. 13.5 Устава); если таких больше, чем мест, — избираются набравшие больше всех. Пунктир — порог 50%. Избранных объявят после обработки всех бюллетеней и при кворуме.',eS2:'Кандидаты — в порядке бюллетеня.',
+ eH:'Выборы органов Ассоциации',eS:'Доля голосов «ЗА» от числа проголосовавших помещений. Кандидат избран, если «ЗА» 50% + 1 от проголосовавших; если таких больше, чем мест, — избираются набравшие больше всех. Пунктир — порог 50%. Избранных объявят после обработки всех бюллетеней и при кворуме.',eS2:'Кандидаты — в порядке бюллетеня.',
  gA:'Администратор',gA2:'1 место',gC:'Совет',gC2:'7 мест',gR:'Ревизионная комиссия',gR2:'3 места',
- note:'Подсчёт ведёт счётная комиссия по Уставу A.P.C. (п. 13.4–13.5): кворум — больше 50% всех голосов, решение — больше 50% голосов участвующих. Вес голоса — доля площади помещения. Общая площадь дома — по данным кадастра. Личные данные и бюллетени не публикуются.',
+ note:'Подсчёт ведёт счётная комиссия. Каждое помещение — один голос (совладельцы делят голос по долям). Кворум — не меньше 25% помещений + 1. Учреждение Ассоциации и Устав принимаются, если «ЗА» не меньше 25% помещений + 1; остальные решения и выборы — 50% + 1 от проголосовавших. Личные данные и бюллетени не публикуются.',
  err:'Не удалось загрузить результаты. Обновите страницу.',
  cYes:'✔ Кворум есть',cNo:'⏳ Кворума пока нет',cTurn:'Явка',cAcc:'Принято',
  bOk:'принято',bNo:'не принято',bWin:'избран',bLose:'не избран',bNone:'нет голосов',bCount:'идёт подсчёт',afterCount:'объявим после подсчёта',cCount:'Идёт подсчёт голосов',bTie:'равенство голосов',loc:'ru-RU',
@@ -164,15 +164,15 @@ ru:{title:'Итоги голосования · Cuza Vodă 23',org:'Счётна
 ro:{title:'Rezultatele votului · Cuza Vodă 23',org:'Comisia de numărare · Cuza\u00a0Vodă\u00a023',h1:'Rezultatele votului',sub:'Adunarea generală a proprietarilor',loading:'Se încarcă datele…',loading2:'Se încarcă rezultatele…',
  nav1:'Participare și cvorum',nav2:'Decizii',nav3:'Alegeri',footer:'Datele se actualizează automat în fiecare minut',
  live:'Rezultatele se actualizează automat',dataOn:'Date la',
- sumH:'Participare și cvorum',sumS:'Votul fiecărui proprietar are greutatea suprafeței unității sale',
- qYes:'Cvorumul este întrunit',qNo:'Cvorumul nu este încă întrunit',qYesD:'Au votat proprietarii a peste jumătate din suprafața blocului — adunarea este deliberativă.',qNoD:'Este nevoie să voteze proprietarii a peste 50% din suprafața blocului. Acum — ',
- tArea:'Participare după suprafață',of:'din',m2:'m²',tApt:'Unități care au votat',apts:'din unități',tAcc:'Decizii adoptate',ofAgenda:'puncte pe ordinea de zi',
- barArea:'Participare după suprafață',barApt:'Participare după unități',quorum50:'cvorum 50%',
- qH:'Decizii pe ordinea de zi',qS:'Cota voturilor din suprafața celor care au votat. Conform Statutului (p. 13.5), decizia este adoptată dacă voturile „PENTRU” depășesc 50% din voturile participanților. Rezultatul va fi anunțat după procesarea tuturor buletinelor și în prezența cvorumului.',
+ sumH:'Participare și cvorum',sumS:'Fiecare unitate — un vot (1 la 1)',
+ qYes:'Cvorumul este întrunit',qNo:'Cvorumul nu este încă întrunit',qYesD:'Au votat cel puțin 25% din unități + 1 — adunarea este deliberativă.',qNoD:'Este nevoie să voteze cel puțin {N} unități (25% + 1). Acum — ',
+ tArea:'Participare',of:'din',m2:'m²',tApt:'Unități care au votat',apts:'din unități',tQ:'Cvorum',tQd:'necesar cel puțin {N} unități',tAcc:'Decizii adoptate',ofAgenda:'puncte pe ordinea de zi',
+ barApt:'Participare după unități',quorumN:'cvorum {N}',needN:'necesar {N}',q12:'Se adoptă dacă „PENTRU” au votat cel puțin {N} unități (25% + 1 din toate unitățile blocului).',
+ qH:'Decizii pe ordinea de zi',qS:'Cota voturilor din numărul unităților care au votat. Punctele 1–2 se adoptă dacă „PENTRU” sunt cel puțin 25% din toate unitățile + 1; celelalte — dacă „PENTRU” sunt 50% + 1 din cei care au votat. Rezultatul va fi anunțat după procesarea tuturor buletinelor și în prezența cvorumului.',
  za:'Pentru',pr:'Împotrivă',nv:'Fără opțiune',
- eH:'Alegerea organelor Asociației',eS:'Cota voturilor „PENTRU” din suprafața celor care au votat. Candidatul este ales dacă voturile „PENTRU” depășesc 50% din voturile participanților (p. 13.5 din Statut); dacă sunt mai mulți decât locuri — sunt aleși cei cu cele mai multe voturi. Linia punctată — pragul de 50%. Cei aleși vor fi anunțați după procesarea tuturor buletinelor și în prezența cvorumului.',eS2:'Candidații — în ordinea din buletin.',
+ eH:'Alegerea organelor Asociației',eS:'Cota voturilor „PENTRU” din numărul unităților care au votat. Candidatul este ales dacă are „PENTRU” 50% + 1 din cei care au votat; dacă sunt mai mulți decât locuri — sunt aleși cei cu cele mai multe voturi. Linia punctată — pragul de 50%. Cei aleși vor fi anunțați după procesarea tuturor buletinelor și în prezența cvorumului.',eS2:'Candidații — în ordinea din buletin.',
  gA:'Administrator',gA2:'1 loc',gC:'Consiliu',gC2:'7 locuri',gR:'Comisia de cenzori',gR2:'3 locuri',
- note:'Numărarea este efectuată de comisia de numărare conform Statutului A.P.C. (p. 13.4–13.5): cvorum — peste 50% din totalul voturilor, decizie — peste 50% din voturile participanților. Greutatea votului — cota suprafeței unității. Suprafața totală a blocului — conform datelor cadastrale. Datele personale și buletinele de vot nu se publică.',
+ note:'Numărarea este efectuată de comisia de numărare. Fiecare unitate — un vot (coproprietarii împart votul după cote). Cvorum — cel puțin 25% din unități + 1. Constituirea Asociației și Statutul se adoptă dacă „PENTRU” sunt cel puțin 25% din unități + 1; celelalte decizii și alegeri — 50% + 1 din cei care au votat. Datele personale și buletinele de vot nu se publică.',
  err:'Rezultatele nu au putut fi încărcate. Reîncărcați pagina.',
  cYes:'✔ Cvorum întrunit',cNo:'⏳ Încă fără cvorum',cTurn:'Participare',cAcc:'Adoptate',
  bOk:'adoptat',bNo:'neadoptat',bWin:'ales',bLose:'neales',bNone:'fără voturi',bCount:'numărare în curs',afterCount:'după numărare',cCount:'Numărarea voturilor continuă',bTie:'egalitate de voturi',loc:'ro-RO',
@@ -184,7 +184,8 @@ var app=document.getElementById('s1');
 function csv(t){var R=[],r=[],f='',q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);R.push(r);r=[];f=''}else if(c!='\r')f+=c}r.push(f);R.push(r);return R}
 function num(s){s=String(s||'').replace(/,/g,'').replace(/\s/g,'');var p=s.indexOf('%')>-1;var v=parseFloat(s);if(isNaN(v))return 0;return p?v/100:v}
 function pct(v){return (Math.round(v*1000)/10).toFixed(1).replace('.',',')+'%'}
-function fmt(v){return Math.round(v).toLocaleString(T('loc'))}
+function fmt(v){return (Math.round(v*10)/10).toLocaleString(T('loc'))}
+function TN(k,n){return T(k).replace('{N}',fmt(n))}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function badge(s){var u=String(s||'').trim().toUpperCase(),c,t;
  if(u=='ПРИНЯТО'){c='ok';t=T('bOk')}else if(u=='НЕ ПРИНЯТО'){c='bad';t=T('bNo')}else if(u=='ИЗБРАН'){c='ok';t=T('bWin')}else if(u=='НЕ ИЗБРАН'){c='bad';t=T('bLose')}
@@ -196,22 +197,24 @@ function meta(){var d=new Date();return '<div class="meta"><span class="live"><i
 function cell(R,r,c){return (R[r-1]||[])[c]||''}
 function accepted(R){var a=0;for(var r=15;r<=22;r++){if(cell(R,r,4).trim().toUpperCase()=='ПРИНЯТО')a++}return a}
 function isFinal(R){return cell(R,12,1).trim().toUpperCase()=='ДА'}
-function hasQ(R){return cell(R,10,1).trim().toUpperCase()=='ЕСТЬ'}
+function hasQ(R){return cell(R,8,1).trim().toUpperCase()=='ЕСТЬ'}
 function summary(R){
- var tot=num(cell(R,4,1)),vm=num(cell(R,5,1)),pa=num(cell(R,6,1)),na=num(cell(R,7,1)),va=num(cell(R,8,1)),pq=num(cell(R,9,1)),acc=accepted(R),yes=hasQ(R),g='<span style="font-size:18px;color:#5b6675">';
+ var na=num(cell(R,4,1)),va=num(cell(R,5,1)),pq=num(cell(R,6,1)),qn=num(cell(R,7,1)),acc=accepted(R),yes=hasQ(R),g='<span style="font-size:18px;color:#5b6675">';
  var h=meta()+'<h2>'+T('sumH')+'</h2><div class="sub">'+T('sumS')+'</div>';
- h+='<div class="quorum '+(yes?'yes':'no')+'"><span class="ic">'+(yes?'✔':'⏳')+'</span><div><b>'+(yes?T('qYes'):T('qNo'))+'</b><div class="qd" style="font-size:14px">'+(yes?T('qYesD'):T('qNoD')+pct(pa)+'.')+'</div></div></div>';
- h+='<div class="tiles"><div class="tile"><div class="k">'+T('tArea')+'</div><div class="v">'+pct(pa)+'</div><div class="d">'+fmt(vm)+' '+T('of')+' '+fmt(tot)+' '+T('m2')+'</div></div>';
- h+='<div class="tile"><div class="k">'+T('tApt')+'</div><div class="v">'+fmt(va)+' '+g+T('of')+' '+fmt(na)+'</span></div><div class="d">'+pct(pq)+' '+T('apts')+'</div></div>';
+ h+='<div class="quorum '+(yes?'yes':'no')+'"><span class="ic">'+(yes?'✔':'⏳')+'</span><div><b>'+(yes?T('qYes'):T('qNo'))+'</b><div class="qd" style="font-size:14px">'+(yes?T('qYesD'):TN('qNoD',qn)+fmt(va)+'.')+'</div></div></div>';
+ h+='<div class="tiles"><div class="tile"><div class="k">'+T('tApt')+'</div><div class="v">'+fmt(va)+' '+g+T('of')+' '+fmt(na)+'</span></div><div class="d">'+pct(pq)+' '+T('apts')+'</div></div>';
+ h+='<div class="tile"><div class="k">'+T('tQ')+'</div><div class="v">'+fmt(qn)+'</div><div class="d">'+TN('tQd',qn)+'</div></div>';
  h+='<div class="tile"><div class="k">'+T('tAcc')+'</div>'+(isFinal(R)?'<div class="v">'+acc+' '+g+T('of')+' 8</span></div><div class="d">'+T('ofAgenda')+'</div>':'<div class="v">—</div><div class="d">'+T('afterCount')+'</div>')+'</div></div>';
- h+='<div class="blk"><div class="lbl"><span><b>'+T('barArea')+'</b></span><span>'+pct(pa)+'</span></div><div class="bar"><span class="turn" style="width:'+Math.min(100,pa*100)+'%"></span>'+mark(T('quorum50'))+'</div></div>';
- h+='<div class="blk apt"><div class="lbl"><span><b>'+T('barApt')+'</b></span><span>'+pct(pq)+'</span></div><div class="bar"><span class="turn" style="width:'+Math.min(100,pq*100)+'%;opacity:.6"></span>'+mark('')+'</div></div>';
+ h+='<div class="blk"><div class="lbl"><span><b>'+T('barApt')+'</b></span><span>'+pct(pq)+'</span></div><div class="bar"><span class="turn" style="width:'+Math.min(100,pq*100)+'%"></span>'+markAt(na?qn/na:0,TN('quorumN',qn))+'</div></div>';
  return h}
+function markAt(f,lbl){f=Math.max(0,Math.min(1,f));return '<div class="mark" style="left:'+f*100+'%">'+(lbl?'<em'+(f>.75?' style="left:auto;right:4px"':'')+'>'+lbl+'</em>':'')+'</div>'}
 function questions(R){
  var h='<h2>'+T('qH')+'</h2><div class="sub">'+T('qS')+'</div>';
  for(var r=15;r<=22;r++){var t=cell(R,r,0);if(!t)continue;var m=t.match(/^(\d+)\.\s*(.*)$/);var n=m?m[1]:'',tt=m?m[2]:t;if(L!='ru'&&D[L].Q[n])tt=D[L].Q[n];var za=num(cell(R,r,1)),pr=num(cell(R,r,2)),nv=num(cell(R,r,3));
+  var need=num(cell(R,r,6)),vt=num(cell(R,5,1)),q12=(n=='1'||n=='2');
   h+='<div class="card"><div class="top"><div class="t"><span class="n">'+esc(n)+'</span>'+esc(tt)+'</div>'+badge(cell(R,r,4))+'</div>';
-  h+='<div class="bar"><span class="za" style="width:'+za*100+'%"></span><span class="pr" style="width:'+pr*100+'%"></span>'+mark('50%')+'</div>';
+  if(q12)h+='<div class="sub" style="margin:-2px 0 8px">'+TN('q12',need)+'</div>';
+  h+='<div class="bar"><span class="za" style="width:'+za*100+'%"></span><span class="pr" style="width:'+pr*100+'%"></span>'+(q12?markAt(vt?need/vt:1,TN('needN',need)):mark('50%'))+'</div>';
   h+='<div class="leg"><span><i class="za"></i>'+T('za')+' — <b>'+pct(za)+'</b></span><span><i class="pr"></i>'+T('pr')+' — <b>'+pct(pr)+'</b></span><span class="nv"><i style="background:#e9edf2"></i>'+T('nv')+' — '+pct(nv)+'</span></div></div>'}
  return h}
 function group(R,title,sub,a,b){
