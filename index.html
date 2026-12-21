@@ -56,6 +56,22 @@ h2{font-size:22px;font-weight:700;color:#0f2a4f;margin:4px 0 4px}
 .row.win{background:#f3fbf6}
 .note{font-size:12px;color:#6b7684;border-top:1px solid #e3e7ed;padding-top:10px;margin-top:6px;line-height:1.5}
 .err{padding:20px;color:#991b1b}
+.ps{margin-top:10px;border-top:1px dashed #e3e7ed;padding-top:8px}
+.ps summary{cursor:pointer;font-size:13px;font-weight:600;color:#1d4ed8;list-style:none;display:inline-flex;align-items:center;gap:6px;user-select:none}
+.ps summary::-webkit-details-marker{display:none}
+.ps summary:after{content:"\25BE";font-size:12px;transition:transform .2s}
+.ps[open] summary:after{transform:rotate(180deg)}
+.ps .in{padding-top:6px}
+.ps .hint{font-size:12px;color:#6b7684;margin:2px 0 6px;line-height:1.4}
+.p3{display:grid;grid-template-columns:84px 1fr 170px;gap:10px;align-items:center;font-size:13px;padding:5px 0}
+.p3 .bar{height:10px}
+.p3 .vv{text-align:right;font-variant-numeric:tabular-nums}
+.p3 small{display:block;color:#6b7684;font-size:11.5px}
+.ptab{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.ptab th{font-weight:600;color:#5b6675;font-size:12px;text-align:right;padding:4px 6px;border-bottom:1px solid #e3e7ed}
+.ptab th:first-child,.ptab td:first-child{text-align:left;padding-left:0}
+.ptab td{text-align:right;padding:5px 6px;border-bottom:1px solid #f1f3f6}
+.ptab tr.sm td{color:#6b7684;font-size:11.5px}
 
 html.m .meta{font-size:11px;padding-bottom:7px;margin-bottom:10px}
 html.m .meta .t2{display:none}
@@ -91,6 +107,11 @@ html.m .grp .s{display:none}
 html.m .row{grid-template-columns:16px 1fr 52px 40px 84px;gap:6px;padding:6px 0;font-size:12.5px}
 html.m .row .bar{height:8px}
 html.m .row .badge{text-align:center}
+html.m .ps summary{font-size:12px}
+html.m .p3{grid-template-columns:62px 1fr 118px;gap:6px;font-size:11.5px;padding:3px 0}
+html.m .p3 .bar{height:7px}
+html.m .p3 small{font-size:10px}
+html.m .ptab{font-size:11.5px}html.m .ptab th{font-size:10.5px;padding:3px 4px}html.m .ptab td{padding:4px}
 html.m .note{font-size:11.5px;padding-top:8px;margin-top:4px}
 
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -160,6 +181,7 @@ ru:{title:'Итоги голосования · Cuza Vodă 23',org:'Счётна
  err:'Не удалось загрузить результаты. Обновите страницу.',
  cYes:'✔ Кворум есть',cNo:'⏳ Кворума пока нет',cTurn:'Явка',cAcc:'Принято',
  bOk:'принято',bNo:'не принято',bWin:'избран',bLose:'не избран',bNone:'нет голосов',bCount:'идёт подсчёт',afterCount:'объявим после подсчёта',cCount:'Идёт подсчёт голосов',bTie:'равенство голосов',loc:'ru-RU',
+ bySec:'По подъездам',ent:'Подъезд',entS:'П',secTurn:'Явка по подъездам',voted:'проголосовало {N} из {T}',secHide:'Разбивка «за / против» появится, когда в каждом подъезде проголосует минимум 5 помещений — чтобы сохранить тайну голоса.',secQ12:'Доля «за» от всех помещений подъезда.',secOth:'Доля от проголосовавших в подъезде.',secInfo:'Только для информации: решение принимается по дому в целом.',
  Q:{}},
 ro:{title:'Rezultatele votului · Cuza Vodă 23',org:'Comisia de numărare · Cuza\u00a0Vodă\u00a023',h1:'Rezultatele votului',sub:'Adunarea generală a proprietarilor',loading:'Se încarcă datele…',loading2:'Se încarcă rezultatele…',
  nav1:'Participare și cvorum',nav2:'Decizii',nav3:'Alegeri',footer:'Datele se actualizează automat în fiecare minut',
@@ -176,6 +198,7 @@ ro:{title:'Rezultatele votului · Cuza Vodă 23',org:'Comisia de numărare · Cu
  err:'Rezultatele nu au putut fi încărcate. Reîncărcați pagina.',
  cYes:'✔ Cvorum întrunit',cNo:'⏳ Încă fără cvorum',cTurn:'Participare',cAcc:'Adoptate',
  bOk:'adoptat',bNo:'neadoptat',bWin:'ales',bLose:'neales',bNone:'fără voturi',bCount:'numărare în curs',afterCount:'după numărare',cCount:'Numărarea voturilor continuă',bTie:'egalitate de voturi',loc:'ro-RO',
+ bySec:'Pe scări',ent:'Scara',entS:'Sc.',secTurn:'Participare pe scări',voted:'au votat {N} din {T}',secHide:'Repartizarea „pentru / împotrivă” va apărea când în fiecare scară vor vota minimum 5 unități — pentru păstrarea secretului votului.',secQ12:'Cota „pentru” din toate unitățile scării.',secOth:'Cota din cei care au votat în scară.',secInfo:'Doar informativ: decizia se ia pe întregul bloc.',
  Q:{'1':'Constituirea Asociației','2':'Aprobarea Statutului','3':'Alegerea Administratorului','4':'Alegerea Consiliului','5':'Consiliul din 7 membri','6':'Comisia de cenzori din 3 membri','7':'Statul de personal','8':'Compensarea cheltuielilor','9':'Împuternicirile Administratorului'}}};
 var L='ru';try{var qs=(location.search+location.hash).match(/lang=(ru|ro)/);L=qs?qs[1]:(localStorage.getItem('lang')||'ru')}catch(e){}
 if(!D[L])L='ru';
@@ -198,6 +221,22 @@ function cell(R,r,c){return (R[r-1]||[])[c]||''}
 function accepted(R){var a=0;for(var r=15;r<=22;r++){if(cell(R,r,4).trim().toUpperCase()=='ПРИНЯТО')a++}return a}
 function isFinal(R){return cell(R,12,1).trim().toUpperCase()=='ДА'}
 function hasQ(R){return cell(R,8,1).trim().toUpperCase()=='ЕСТЬ'}
+var OPEN={};document.addEventListener('toggle',function(e){var k=e.target&&e.target.getAttribute&&e.target.getAttribute('data-k');if(k)OPEN[k]=e.target.open},true);
+function secs(R){var a=[];for(var i=0;i<3;i++)a.push({u:num(cell(R,50+i,1)),v:num(cell(R,50+i,2))});return a}
+function secOn(R){return cell(R,53,1).trim().toUpperCase()=='ДА'}
+function det(k,title,body){return '<details class="ps" data-k="'+k+'"'+(OPEN[k]?' open':'')+'><summary>'+title+'</summary><div class="in">'+body+'</div></details>'}
+function secTurn(R){var S=secs(R),h='';S.forEach(function(s,i){var f=s.u?s.v/s.u:0;h+='<div class="p3"><b>'+T('ent')+' '+(i+1)+'</b><div class="bar"><span class="turn" style="width:'+Math.min(100,f*100)+'%"></span></div><span class="vv"><b>'+pct(f)+'</b><small>'+TN('voted',s.v,s.u)+'</small></span></div>'});return det('turn',T('secTurn'),h)}
+function secQ(R,r,q12){var S=secs(R),h='<div class="hint">'+(q12?T('secQ12'):T('secOth'))+' '+T('secInfo')+'</div>';
+ if(!secOn(R))return det('q'+r,T('bySec'),h+'<div class="hint">'+T('secHide')+'</div>');
+ S.forEach(function(s,i){var za=num(cell(R,r,7+2*i)),pr=num(cell(R,r,8+2*i)),b=q12?s.u:s.v,zf=b?za/b:0,pf=b?pr/b:0;
+  h+='<div class="p3"><b>'+T('ent')+' '+(i+1)+'</b><div class="bar"><span class="za" style="width:'+zf*100+'%"></span><span class="pr" style="width:'+pf*100+'%"></span>'+(q12?'':mark(''))+'</div><span class="vv"><b style="color:#0b6b3a">'+pct(zf)+'</b> / <b style="color:#b91c1c">'+pct(pf)+'</b><small>'+TN('voted',s.v,s.u)+'</small></span></div>'});
+ return det('q'+r,T('bySec'),h)}
+function secG(R,key,Ls){var S=secs(R),h='<div class="hint">'+T('secOth')+' '+T('secInfo')+'</div>';
+ if(!secOn(R))return det(key,T('bySec'),h+'<div class="hint">'+T('secHide')+'</div>');
+ h+='<table class="ptab"><tr><th></th>'+S.map(function(s,i){return '<th>'+T('entS')+' '+(i+1)+'</th>'}).join('')+'</tr>';
+ Ls.forEach(function(c){h+='<tr><td>'+esc(c.nm)+'</td>'+S.map(function(s,i){var za=num(cell(R,c.r,7+2*i));return '<td>'+pct(s.v?za/s.v:0)+'</td>'}).join('')+'</tr>'});
+ h+='<tr class="sm"><td>'+T('tApt')+'</td>'+S.map(function(s){return '<td>'+fmt(s.v)+'</td>'}).join('')+'</tr></table>';
+ return det(key,T('bySec'),h)}
 function summary(R){
  var na=num(cell(R,4,1)),va=num(cell(R,5,1)),pq=num(cell(R,6,1)),qn=num(cell(R,7,1)),acc=accepted(R),yes=hasQ(R),g='<span style="font-size:18px;color:#5b6675">';
  var h=meta()+'<h2>'+T('sumH')+'</h2><div class="sub">'+T('sumS')+'</div>';
@@ -208,6 +247,7 @@ function summary(R){
  var col=num(cell(R,11,1)),ent=num(cell(R,13,1));
  if(col>0)h+='<div class="blk"><div class="lbl"><span><b>'+T('procH')+'</b></span><span>'+TN('procD',ent,col)+'</span></div><div class="bar"><span class="turn" style="width:'+Math.min(100,ent/col*100)+'%;background:#64748b"></span></div></div>';
  h+='<div class="blk"><div class="lbl"><span><b>'+T('barApt')+'</b></span><span>'+pct(pq)+'</span></div><div class="bar"><span class="turn" style="width:'+Math.min(100,pq*100)+'%"></span>'+markAt(na?qn/na:0,TN('quorumN',qn))+'</div></div>';
+ h+=secTurn(R);
  return h}
 function markAt(f,lbl){f=Math.max(0,Math.min(1,f));return '<div class="mark" style="left:'+f*100+'%">'+(lbl?'<em'+(f>.75?' style="left:auto;right:4px"':'')+'>'+lbl+'</em>':'')+'</div>'}
 function questions(R){
@@ -218,17 +258,17 @@ function questions(R){
   h+='<div class="sub" style="margin:-2px 0 22px">'+(q12?TN('q12',need,na):T('qOth'))+'</div>';
   if(q12){var zc=za*vt,pc=pr*vt,zf=na?zc/na:0,pf=na?pc/na:0;
    h+='<div class="bar"><span class="za" style="width:'+zf*100+'%"></span><span class="pr" style="width:'+pf*100+'%"></span>'+markAt(na?need/na:0,TN('needN',need))+'</div>';
-   h+='<div class="leg"><span><i class="za"></i>'+T('za')+' — <b>'+fmt(zc)+' '+T('un')+'</b> ('+pct(zf)+' '+T('ofAll')+')</span><span><i class="pr"></i>'+T('pr')+' — <b>'+fmt(pc)+' '+T('un')+'</b></span></div></div>'}
+   h+='<div class="leg"><span><i class="za"></i>'+T('za')+' — <b>'+fmt(zc)+' '+T('un')+'</b> ('+pct(zf)+' '+T('ofAll')+')</span><span><i class="pr"></i>'+T('pr')+' — <b>'+fmt(pc)+' '+T('un')+'</b></span></div>'+secQ(R,r,true)+'</div>'}
   else{
    h+='<div class="bar"><span class="za" style="width:'+za*100+'%"></span><span class="pr" style="width:'+pr*100+'%"></span>'+mark('50%')+'</div>';
-   h+='<div class="leg"><span><i class="za"></i>'+T('za')+' — <b>'+pct(za)+'</b></span><span><i class="pr"></i>'+T('pr')+' — <b>'+pct(pr)+'</b></span><span class="nv"><i style="background:#e9edf2"></i>'+T('nv')+' — '+pct(nv)+'</span></div></div>'}}
+   h+='<div class="leg"><span><i class="za"></i>'+T('za')+' — <b>'+pct(za)+'</b></span><span><i class="pr"></i>'+T('pr')+' — <b>'+pct(pr)+'</b></span><span class="nv"><i style="background:#e9edf2"></i>'+T('nv')+' — '+pct(nv)+'</span></div>'+secQ(R,r,false)+'</div>'}}
  return h}
 function group(R,title,sub,a,b){
- var Ls=[];for(var r=a;r<=b;r++){var nm=cell(R,r,0);if(nm)Ls.push({nm:nm,v:num(cell(R,r,1)),res:cell(R,r,3)})}
+ var Ls=[];for(var r=a;r<=b;r++){var nm=cell(R,r,0);if(nm)Ls.push({nm:nm,v:num(cell(R,r,1)),res:cell(R,r,3),r:r})}
  if(isFinal(R))Ls.sort(function(x,y){return y.v-x.v});
  var h='<div class="grp"><h3>'+title+' <small class="sm">· '+sub+'</small></h3><div class="s">'+sub+'</div>';
  Ls.forEach(function(c,i){var w=String(c.res).trim().toUpperCase()=='ИЗБРАН';h+='<div class="row'+(w?' win':'')+'"><span class="r">'+(i+1)+'</span><span class="nm">'+esc(c.nm)+'</span><div class="bar"><span class="za" style="width:'+c.v*100+'%;border-radius:6px"></span>'+mark('')+'</div><span class="pc">'+pct(c.v)+'</span>'+badge(c.res)+'</div>'});
- return h+'</div>'}
+ return h+secG(R,'g'+a,Ls)+'</div>'}
 function elections(R){
  return '<h2>'+T('eH')+'</h2><div class="sub">'+T('eS')+(isFinal(R)?'':' '+T('eS2'))+'</div>'+
  group(R,T('gA'),T('gA2'),26,28)+group(R,T('gC'),T('gC2'),31,41)+group(R,T('gR'),T('gR2'),44,47)+
